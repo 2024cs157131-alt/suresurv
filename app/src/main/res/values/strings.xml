@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">SurveyEarn</string>
+
+    <!-- Pangle App ID (from your Pangle dashboard) -->
+    <string name="pangle_app_id">8734395</string>
+
+    <!-- Pangle Ad Slot IDs - Cricfynew activities (native ads) -->
+    <string name="id_splash_open">890129935</string>
+    <string name="id_native_language">982508214</string>
+    <string name="id_native_welcome">982508214</string>
+    <string name="id_native_league">982508214</string>
+    <string name="id_native_team">982508214</string>
+    <string name="id_native_exit">982508214</string>
+    <string name="id_banner_web">982508241</string>
+    <string name="id_interstitial_slide">982503075</string>
+
+    <!-- Pangle Ad Slot IDs - MobiEarn survey screens -->
+    <string name="pangle_native_id">982508214</string>
+    <string name="pangle_banner_id">982508241</string>
+    <string name="pangle_interstitial_id_1">982503075</string>
+    <string name="pangle_interstitial_id_2">982503075</string>
+    <string name="pangle_app_open_id">890129935</string>
+
+    <!-- Facebook SDK -->
+    <string name="facebook_app_id">1720202969382440</string>
+    <string name="facebook_client_token">6bef75f3b712f53bccb5c0e9c167d026</string>
+    <string name="fb_login_protocol_scheme">fb1720202969382440</string>
+
+    <!-- Remote config URL -->
+    <string name="json_config_url">https://surveyiz.github.io/AJTips/link.json</string>
+
+    <!-- UI strings for ads -->
+    <string name="ad_icon_description">Ad Icon</string>
+    <string name="ad_learn_more">Learn More</string>
+    <string name="loading_ad_text">%s</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path name="tt_external_root" path="." />
+    <external-files-path name="tt_external_files" path="." />
+    <cache-path name="tt_cache" path="." />
+    <files-path name="tt_files" path="." />
+</paths>
