@@ -11,14 +11,15 @@ import javax.inject.Inject
 
 @HiltViewModel
 class RoomDatabaseViewModel @Inject constructor(private val roomDatabaseRepository: RoomDatabaseRepository)
-    : ViewModel(){
-    fun upsertUser(user: User){
+    : ViewModel() {
+
+    fun upsertUser(user: User) {
         viewModelScope.launch {
             roomDatabaseRepository.upsertUser(user)
         }
     }
 
-    fun deleteUser(user: User){
+    fun deleteUser(user: User) {
         viewModelScope.launch {
             roomDatabaseRepository.deleteUser(user)
         }
@@ -34,4 +35,10 @@ class RoomDatabaseViewModel @Inject constructor(private val roomDatabaseReposito
     }
 
     fun getPaymentDetails() = roomDatabaseRepository.getPaymentsDetails()
+
+    fun getUserByReferralCode(referralCode: String) =
+        roomDatabaseRepository.getUserByReferralCode(referralCode)
+
+    fun getUsersReferredBy(referralCode: String) =
+        roomDatabaseRepository.getUsersReferredBy(referralCode)
 }

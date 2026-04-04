@@ -7,7 +7,9 @@ import kotlinx.coroutines.flow.Flow
 interface RoomDatabaseRepository {
     suspend fun upsertUser(user: User)
     suspend fun deleteUser(user: User)
-    fun getUser(userEmail: String) : Flow<List<User>>
+    fun getUser(userEmail: String): Flow<List<User>>
     suspend fun upsertPaymentDetails(paymentDetails: PaymentDetails)
-    fun getPaymentsDetails() : Flow<PaymentDetails>
+    fun getPaymentsDetails(): Flow<PaymentDetails>
+    fun getUserByReferralCode(referralCode: String): Flow<List<User>>
+    fun getUsersReferredBy(referralCode: String): Flow<List<User>>
 }

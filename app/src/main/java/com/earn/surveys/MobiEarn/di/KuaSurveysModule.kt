@@ -41,7 +41,9 @@ object KuaSurveysModule {
     @Singleton
     fun providesRoomDatabase(@ApplicationContext context: Context):
             UwaziRoomDatabase =
-        Room.databaseBuilder(context, UwaziRoomDatabase::class.java, "Surveys.db").build()
+        Room.databaseBuilder(context, UwaziRoomDatabase::class.java, "Surveys.db")
+            .addMigrations(UwaziRoomDatabase.MIGRATION_1_2)
+            .build()
 
     @Provides
     @Singleton

@@ -7,13 +7,13 @@ import com.earn.surveys.MobiEarn.domain.repository.RoomDatabaseRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
-class UwaziRoomDatabaseRepositoryImpl @Inject constructor(private val userDao: UserDao) : RoomDatabaseRepository{
+class UwaziRoomDatabaseRepositoryImpl @Inject constructor(private val userDao: UserDao) : RoomDatabaseRepository {
     override suspend fun upsertUser(user: User) {
         userDao.insertUser(user)
     }
 
     override suspend fun deleteUser(user: User) {
-       userDao.deleteUser(user)
+        userDao.deleteUser(user)
     }
 
     override fun getUser(userEmail: String): Flow<List<User>> =
@@ -25,4 +25,10 @@ class UwaziRoomDatabaseRepositoryImpl @Inject constructor(private val userDao: U
 
     override fun getPaymentsDetails(): Flow<PaymentDetails> =
         userDao.getUserPaymentDetails()
+
+    override fun getUserByReferralCode(referralCode: String): Flow<List<User>> =
+        userDao.getUserByReferralCode(referralCode)
+
+    override fun getUsersReferredBy(referralCode: String): Flow<List<User>> =
+        userDao.getUsersReferredBy(referralCode)
 }

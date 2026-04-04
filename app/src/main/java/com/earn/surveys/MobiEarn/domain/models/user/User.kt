@@ -1,5 +1,6 @@
 package com.earn.surveys.MobiEarn.domain.models.user
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -14,5 +15,7 @@ data class User(
     val referralID: String,
     var lastSurveyTakenDate: String,
     var numberOfSurveysTaken: Int,
-    var surveys: List<SurveyTaken>
+    var surveys: List<SurveyTaken>,
+    @ColumnInfo(defaultValue = "")
+    val referredBy: String = ""
 )

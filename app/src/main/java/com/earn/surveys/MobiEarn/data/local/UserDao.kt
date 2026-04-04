@@ -20,9 +20,14 @@ interface UserDao {
     suspend fun upsertPaymentsDetails(paymentDetails: PaymentDetails)
 
     @Query("SELECT * FROM user WHERE email LIKE :userEmail")
-    fun getUser(userEmail: String) : Flow<List<User>>
+    fun getUser(userEmail: String): Flow<List<User>>
 
     @Query("SELECT * FROM paymentdetails")
-    fun getUserPaymentDetails() : Flow<PaymentDetails>
+    fun getUserPaymentDetails(): Flow<PaymentDetails>
 
+    @Query("SELECT * FROM user WHERE referralID = :referralCode LIMIT 1")
+    fun getUserByReferralCode(referralCode: String): Flow<List<User>>
+
+    @Query("SELECT * FROM user WHERE referredBy = :referralCode")
+    fun getUsersReferredBy(referralCode: String): Flow<List<User>>
 }

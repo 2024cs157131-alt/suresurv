@@ -15,6 +15,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -46,29 +47,23 @@ fun PlansScreen(
     val selectedPlan = remember {
         mutableIntStateOf(0)
     }
+
+    // Initialise selectedPlan from the DB once the user row is available.
+    // Using LaunchedEffect means this only runs when `user` actually changes,
+    // not on every recomposition — preventing the user's tap from being
+    // immediately overwritten before the click handler fires.
+    LaunchedEffect(user) {
+        if (user.isNotEmpty()) {
+            selectedPlan.intValue = user[0].accountPlan
+        }
+    }
+
         Box(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
             state.data?.let {
                 if (user.isNotEmpty()) {
-                    when (user[0].accountPlan) {
-                        0 -> {
-                            selectedPlan.intValue = 0
-                        }
-
-                        1 -> {
-                            selectedPlan.intValue = 1
-                        }
-
-                        2 -> {
-                            selectedPlan.intValue = 2
-                        }
-
-                        3 -> {
-                            selectedPlan.intValue = 3
-                        }
-                    }
                     val plans = it.surveyPlans
                     Column(
                         modifier = Modifier
