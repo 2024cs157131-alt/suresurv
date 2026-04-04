@@ -22,13 +22,14 @@ import androidx.navigation.NavController
 
 @Composable
 fun BackArrowComponent(
-    navController: NavController
+    navController: NavController,
+    onBackPressed: (() -> Unit)? = null
 ) {
     Column() {
         Box(
             modifier = Modifier
                 .clickable {
-                    navController.popBackStack()
+                    onBackPressed?.invoke() ?: navController.popBackStack()
                 }
                 .align(Alignment.Start)
                 .width(50.dp)

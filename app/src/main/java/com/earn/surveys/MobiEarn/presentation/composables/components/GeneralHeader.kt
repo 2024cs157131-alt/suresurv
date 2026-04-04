@@ -13,7 +13,8 @@ import androidx.navigation.NavController
 @Composable
 fun GeneralHeader(
     navController: NavController,
-    title: String
+    title: String,
+    onBackPressed: (() -> Unit)? = null
 ){
     Row(
         modifier = Modifier.fillMaxWidth()
@@ -22,7 +23,7 @@ fun GeneralHeader(
     ) {
         Row(modifier = Modifier.weight(3F)) {
             if (title != "How To Earn Online"){
-                BackArrowComponent(navController)
+                BackArrowComponent(navController, onBackPressed)
             }
         }
         Row(modifier = Modifier.weight(7F)) {
